@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Display Board by SWC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Display Board by SWC</h1>
+    <div class="header-actions">
+      <button id="btnFull">Fullscreen</button>
+      <button id="btnHideUI" title="H to toggle UI">Hide UI</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="controls" id="controls">
+      <section>
+        <label>Message</label>
+        <textarea id="message" rows="3" placeholder="Type your display text here, support line breaks and emoji"></textarea>
+      </section>
+
+      <section class="layout-2">
+        <div>
+          <label>Mode</label>
+          <select id="mode">
+            <option value="static">Static</option>
+            <option value="marquee">Marquee</option>
+            <option value="blink">Blink</option>
+            <option value="pulse">Pulse</option>
+            <option value="cycle">Cycle lines</option>
+          </select>
+        </div>
+        <div>
+          <label>Speed</label>
+          <input id="speed" type="range" min="0.2" max="4" step="0.1" value="1.2" />
+        </div>
+      </section>
+
+      <section class="layout-2">
+        <div>
+          <label>Font size</label>
+          <input id="fontSize" type="range" min="24" max="220" step="1" value="120" />
+        </div>
+        <div>
+          <label>Letter spacing</label>
+          <input id="letterSpace" type="range" min="-2" max="10" step="0.5" value="0" />
+        </div>
+      </section>
+
+      <section class="layout-2">
+        <div>
+          <label>Text weight</label>
+          <input id="fontWeight" type="range" min="100" max="900" step="100" value="800" />
+        </div>
+        <div>
+          <label>Alignment</label>
+          <select id="align">
+            <option value="center">Center</option>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="layout-2">
+        <div>
+          <label>Foreground</label>
+          <input id="fg1" type="color" value="#ffffff" />
+        </div>
+        <div>
+          <label>Foreground two</label>
+          <input id="fg2" type="color" value="#d0d0ff" />
+        </div>
+      </section>
+
+      <section class="layout-2">
+        <div>
+          <label>Background start</label>
+          <input id="bg1" type="color" value="#090b1a" />
+        </div>
+        <div>
+          <label>Background end</label>
+          <input id="bg2" type="color" value="#131a4d" />
+        </div>
+      </section>
+
+      <section class="layout-2">
+        <div>
+          <label>Glow strength</label>
+          <input id="glow" type="range" min="0" max="60" step="1" value="35" />
+        </div>
+        <div>
+          <label>Outline</label>
+          <input id="stroke" type="range" min="0" max="12" step="1" value="2" />
+        </div>
+      </section>
+
+      <section class="layout-2">
+        <div>
+          <label>Margins</label>
+          <input id="pad" type="range" min="0" max="10" step="0.5" value="2" />
+        </div>
+        <div>
+          <label>Line height</label>
+          <input id="lineHeight" type="range" min="0.8" max="2" step="0.05" value="1.1" />
+        </div>
+      </section>
+
+      <section class="layout-2">
+        <div>
+          <label>Flip horizontal</label>
+          <input id="flipX" type="checkbox" />
+        </div>
+        <div>
+          <label>Flip vertical</label>
+          <input id="flipY" type="checkbox" />
+        </div>
+      </section>
+
+      <section>
+        <label>Quick presets</label>
+        <div class="preset-row">
+          <button class="preset" data-text="ARRIVAL PICK UP FOR&#10;MR TAN">Arrival</button>
+          <button class="preset" data-text="WELCOME">Welcome</button>
+          <button class="preset" data-text="QUIET PLEASE">Quiet</button>
+          <button class="preset" data-text="LINE STARTS HERE">Queue</button>
+        </div>
+      </section>
+
+      <section class="layout-2">
+        <button id="btnShare">Share link</button>
+        <button id="btnReset">Reset</button>
+      </section>
+
+      <p class="hint">
+        Shortcuts, F for fullscreen, H to toggle controls, arrows to nudge font size, Space to pause marquee
+      </p>
+    </aside>
+
+    <section class="stage-wrap">
+      <div id="stage" class="stage">
+        <div id="display" class="display" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Made with love, Display Board by SWC</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
